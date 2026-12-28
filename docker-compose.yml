@@ -1,0 +1,25 @@
+# Selenium in containers, for running the suite without local browsers:
+#   docker compose up -d
+#   mvn test -Dgrid.url=http://localhost:4444 -Dbrowser=chrome
+#   mvn test -Dgrid.url=http://localhost:4445 -Dbrowser=firefox
+# Watch the Chrome session live at http://localhost:7900 (password: secret).
+# Images track "latest" here for convenience; a team project would pin a release tag.
+services:
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: 2gb
+    environment:
+      SE_NODE_MAX_SESSIONS: 4
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+    ports:
+      - "4444:4444"
+      - "7900:7900"
+
+  firefox:
+    image: selenium/standalone-firefox:latest
+    shm_size: 2gb
+    environment:
+      SE_NODE_MAX_SESSIONS: 4
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+    ports:
+      - "4445:4444"
