@@ -27,6 +27,11 @@ public abstract class BasePage {
         driver.get(Config.baseUrl() + path);
     }
 
+    /** Waits until the browser reports the document fully loaded, so layout has settled. */
+    protected void waitForPageLoad() {
+        wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
+    }
+
     protected WebElement visible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
