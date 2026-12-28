@@ -58,7 +58,7 @@ public class BrowserFeaturesTest extends BaseTest {
 
         assertThat(page.hostCount()).isEqualTo(2);
         // The template paints its paragraph grey (#666) inside each shadow root.
-        assertThat(page.shadowParagraphStyles()).containsOnly("rgba(102, 102, 102, 1)");
+        assertThat(page.shadowParagraphStyles()).containsOnly("#666666");
         assertThat(page.slottedText().getFirst()).isEqualTo("Let's have some different text!");
     }
 }

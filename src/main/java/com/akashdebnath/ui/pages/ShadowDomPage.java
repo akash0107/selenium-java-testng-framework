@@ -3,6 +3,7 @@ package com.akashdebnath.ui.pages;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.SearchContext;
+import org.openqa.selenium.support.Color;
 
 import java.util.List;
 
@@ -27,7 +28,8 @@ public class ShadowDomPage extends BasePage {
         return driver.findElements(HOSTS).stream()
                 .map(host -> {
                     SearchContext root = host.getShadowRoot();
-                    return root.findElement(By.cssSelector("p")).getCssValue("background-color");
+                    // Browsers report colours differently (Chrome rgba, Firefox rgb), so normalise to hex.
+                    return Color.fromString(root.findElement(By.cssSelector("p")).getCssValue("background-color")).asHex();
                 })
                 .toList();
     }

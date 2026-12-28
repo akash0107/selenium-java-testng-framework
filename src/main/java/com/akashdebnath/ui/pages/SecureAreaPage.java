@@ -25,6 +25,8 @@ public class SecureAreaPage extends BasePage {
     @Step("Log out")
     public LoginPage logout() {
         click(LOGOUT);
+        // Wait for the redirect so the next page object never reads the old flash message.
+        wait.until(ExpectedConditions.urlMatches(".*/login$"));
         return new LoginPage();
     }
 }
