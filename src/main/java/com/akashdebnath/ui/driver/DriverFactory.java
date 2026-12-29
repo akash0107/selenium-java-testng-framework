@@ -13,6 +13,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 
 import java.net.MalformedURLException;
 import java.net.URI;
+import java.util.Map;
 
 /**
  * Builds a browser from configuration. Drivers are resolved by Selenium Manager, so there are
@@ -48,6 +49,13 @@ public final class DriverFactory {
                     o.addArguments("--headless=new");
                 }
                 o.addArguments("--window-size=1366,900", "--disable-search-engine-choice-screen", "--no-sandbox");
+                // Chrome's password manager can open a "change your password" dialog after a login with a
+                // known demo password. That dialog blocks input to the page, so turn it off for test runs.
+                o.addArguments("--disable-features=PasswordLeakDetection,PasswordManagerOnboarding");
+                o.setExperimentalOption("prefs", Map.of(
+                        "credentials_enable_service", false,
+                        "profile.password_manager_enabled", false,
+                        "profile.password_manager_leak_detection", false));
                 Config.browserBinary().ifPresent(o::setBinary);
                 yield o;
             }
